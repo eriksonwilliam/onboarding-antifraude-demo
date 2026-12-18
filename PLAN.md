@@ -1,56 +1,55 @@
-# Issue #1: Plano Curto - Onboarding Antifraude Demo
+# Issue #3: Fila de Revisão Manual - Casos Intermediários
 
 ## Objetivo
-Implementar a estrutura básica do domínio seguindo os padrões hexagonais (ports & adapters) estabelecidos, com foco em:
-- Validação de documentos fictícios
-- Caso de uso de cadastro simulado
-- Interface para "bió" simulado
-- Fila de revisão manual simulada
+Encaminhar cadastros simulados de risco intermediário para revisão manual, com prioridade e decisão auditável. A fila deve ser determinística e suportar operações de pickup, decisão e histórico.
 
 ## Escopo da Issue
-- Criar pacote `domain/` com regras de negócio puras
-- Criar pacote `application/` com casos de uso e portas (interfaces)
-- Criar pacote `infrastructure/` com adapters simulados
-- Adicionar testes de cobertura 100% (linha + branch)
-- Gerar artefatos de documentação (OpenAPI em /docs)
+- Tipos de decisão de revisão (aprovar, recusar, nova informação)
+- Fila de revisão com priorização por risco e FIFO
+- Registro de analista e justificativa fictícia
+- Tempo de espera simulado
+- Histórico consultável
 
 ## Estrutura Proposta
 
 ```
 onboarding-antifraude-demo/
 ├── domain/           # Regras de negócio puras
-│   └── document.ts   # Validador de documento fictício
+│   └── review-queue.ts    # Tipos e lógica da fila de revisão
 ├── application/      # Casos de uso + portas
-│   └── register.use-case.ts  # Caso de uso de registro
-│   └── register.port.ts      # Interface do repositório
+│   └── review.use-case.ts   # Caso de uso de revisão
+│   └── review.port.ts       # Interface da fila de revisão
 ├── infrastructure/   # Adapters simulados
-│   └── fake-repo.ts    # Implementação falsa de repositório
-│   └── fake-bureau.ts  # Simulador de birô fictício
+│   └── fake-queue.ts    # Fila simulada (memória, FIFO + prioridade)
 ├── .github/workflows/
-│   └── ci.yml          # Pipeline: install → lint → typecheck → test → build → smoke
-├── openapi.json        # OpenAPI servido em /docs
+│   └── ci.yml          # Pipeline atualizado
+├── openapi.json        # Já existe, será atualizado
+├── PLAN.md             # Já existe, atualizado
 └── README.md           # Já existe
 ```
 
 ## Critérios de Aceite
-- [ ] Estrutura de pastas seguindo hexagonal architecture
-- [ ] Domínio não conhece infraestrutura (dependências ficam atrás de portas)
-- [ ] Injeção de dependências (Now, NewID simulados)
-- [ ] Testes unitários com cobertura 100% (linha + branch)
-- [ ] Nenhum arquivo `main.go`, `main.py`, etc. (entrypoint fora da métrica)
-- [ ] Adapter real compila na CI (ainda que simulado)
+- [ ] Tipos de decisão de revisão definidos (APROVAR, RECUSAR, NOVA_INFO)
+- [ ] Fila de revisão com priorização (risco alto primeiro, depois FIFO)
+- [ ] Operações: enfileirar, pickup, decidir, historico
+- [ ] Tempo de espera simulado (delay controlado)
+- [ ] Registro de analista e justificativa
+- [ ] Histórico completo consultável
+- [ ] Testes com cobertura 100% (linha + branch)
+- [ ] OpenAPI atualizado com novos endpoints
+- [ ] CI pipeline verde
 
 ## Trade-off
-- **A**: Mais simples, acopla domínio a implementações falsas diretas no application.
-- **B**: Desacopla totalmente com portas/interfaces, custa 2 arquivos a mais.
-- **Recomendo B** — O domínio deve ficar limpo para poder trocar o birô/fake repo por um real depois.
+- **A**: Fila simples FIFO, implementação direta.
+- **B**: Fila com prioridade por risco + FIFO, permite evolução para fila real depois.
+- **Recomendo B** — O domínio deve definir o contrato de prioridade desde o início.
 
 ## Próximos Passos
-1. Criar estrutura de pastas e arquivos
-2. Implementar domínio (validação de documento)
-3. Implementar aplicação (casos de uso com portas)
-4. Implementar infrastructure (adapters simulados)
-5. Escrever testes com cobertura 100%
-6. Configurar OpenAPI /docs
-7. Criar pipeline CI
-8. Abrir PR para revisão
+1. Criar tipos de decisão no domain
+2. Criar porta no application
+3. Implementar fake-queue no infrastructure
+4. Escrever casos de uso
+5. Escrever testes 100% cobertura
+6. Atualizar OpenAPI
+7. Verificar CI
+8. PR para revisão
