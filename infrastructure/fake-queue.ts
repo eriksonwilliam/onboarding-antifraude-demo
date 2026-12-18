@@ -8,7 +8,8 @@ import { ReviewDecision, ReviewPriority, ReviewRecord, ReviewQueuePort } from '.
 
 export class FakeReviewQueue implements ReviewQueuePort {
   private fila: ReviewRecord[] = []
-  private historico: ReviewRecord[] = []
+  private _historico: ReviewRecord[] = []
+  private _picking: ReviewRecord[] = []
   private proximoId = 1
 
   async enfileirar(record: ReviewRecord): Promise<string> {
@@ -39,36 +40,61 @@ export class FakeReviewQueue implements ReviewQueuePort {
     const record = this.fila.shift()
     if (record) {
       record.status = 'EM_ANALISE'
-      record.atualizadoEm = new Date().toISOString()
+      this._picking.push(record)  // Track picked-up record
     }
     return record || null
   }
 
   async decidir(id: string, decisao: ReviewDecision, justificativa: string, analista: string): Promise<void> {
-    const index = this.fila.findIndex((r) => r.id === id)
-    if (index >= 0) {
-      this.fila[index].status = 'DECIDIDO'
-      this.fila[index].decisao = decisao
-      this.fila[index].justificativa = justificativa
-      this.fila[index].analista = analista
-      this.fila[index].atualizadoEm = new Date().toISOString()
-      // Mover para historico
-      const deciso = this.fila.splice(index, 1)[0]
-      this.historico.push(decisao)
-    } else {
-      // Buscar no histórico se já estava decidido
-      const histIndex = this.historico.findIndex((r) => r.id === id)
+    // Verificar se o registro está em _picking (pickup já chamado, ainda não decidido)
+    const pickingIndex = this._picking.findIndex((r) => r.id === id)
+    if (pickingIndex >= 0) {
+      const record = this._picking[pickingIndex]
+      record.status = 'DECIDIDO'
+      record.decisao = decisao
+      record.justificativa = justificativa
+      record.analista = analista
+      record.atualizadoEm = new Date().toISOString()
+      // Mover para histórico (ou atualizar se já existir)
+      const histIndex = this._historico.findIndex((r) => r.id === id)
       if (histIndex >= 0) {
-        this.historico[histIndex].decisao = decisao
-        this.historico[histIndex].justificativa = justificativa
-        this.historico[histIndex].analista = analista
-        this.historico[histIndex].atualizadoEm = new Date().toISOString()
+        this._historico[histIndex].decisao = decisao
+        this._historico[histIndex].justificativa = justificativa
+        this._historico[histIndex].analista = analista
+        this._historico[histIndex].atualizadoEm = new Date().toISOString()
+      } else {
+        this._historico.push(record)
+      }
+      this._picking.splice(pickingIndex, 1)
+    } else {
+      // Verificar se o registro está em fila (status FILA, pickup ainda não chamado)
+      const filaIndex = this.fila.findIndex((r) => r.id === id)
+      if (filaIndex >= 0) {
+        const record = this.fila[filaIndex]
+        record.status = 'DECIDIDO'
+        record.decisao = decisao
+        record.justificativa = justificativa
+        record.analista = analista
+        record.atualizadoEm = new Date().toISOString()
+        // Mover para histórico
+        this._historico.push(record)
+        this.fila.splice(filaIndex, 1)
+      } else {
+        // Buscar no histórico se já estava decidido
+        const histIndex = this._historico.findIndex((r) => r.id === id)
+        if (histIndex >= 0) {
+          this._historico[histIndex].decisao = decisao
+          this._historico[histIndex].justificativa = justificativa
+          this._historico[histIndex].analista = analista
+          this._historico[histIndex].atualizadoEm = new Date().toISOString()
+        }
+        // Se não encontrado em nenhuma das duas, o registro já estava decidido — nada a fazer
       }
     }
   }
 
   async historico(): Promise<ReviewRecord[]> {
-    return this.historico
+    return this._historico
   }
 
   async tamanho(): Promise<number> {
