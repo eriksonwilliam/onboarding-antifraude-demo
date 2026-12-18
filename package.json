@@ -1,0 +1,27 @@
+{
+  "name": "onboarding-antifraude-demo",
+  "version": "1.0.0",
+  "description": "Demo educacional de onboarding antifraude com **dados fictícios**, criada para estudar verificação de documentos simulados, sinais de risco e revisão manual sem coletar dados de pessoas reais.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/eriksonwilliam/onboarding-antifraude-demo.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/eriksonwilliam/onboarding-antifraude-demo/issues"
+  },
+  "homepage": "https://github.com/eriksonwilliam/onboarding-antifraude-demo#readme",
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@vitest/coverage-v8": "^5.1.2",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  }
+}

@@ -6,7 +6,7 @@ Encaminhar cadastros simulados de risco intermediário para revisão manual, com
 ## Escopo da Issue
 - Tipos de decisão de revisão (aprovar, recusar, nova informação)
 - Fila de revisão com priorização por risco e FIFO
-- Registro de analista e justificativa fictícia
+- Registro de analista fictício e justificativa
 - Tempo de espera simulado
 - Histórico consultável
 
@@ -33,7 +33,7 @@ onboarding-antifraude-demo/
 - [ ] Fila de revisão com priorização (risco alto primeiro, depois FIFO)
 - [ ] Operações: enfileirar, pickup, decidir, historico
 - [ ] Tempo de espera simulado (delay controlado)
-- [ ] Registro de analista e justificativa
+- [ ] Registro de analista e justificativa fictícia
 - [ ] Histórico completo consultável
 - [ ] Testes com cobertura 100% (linha + branch)
 - [ ] OpenAPI atualizado com novos endpoints
