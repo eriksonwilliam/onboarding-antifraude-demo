@@ -1,0 +1,108 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Onboarding Antifraude Demo API",
+    "version": "1.0.0",
+    "description": "Demo educacional de onboarding antifraude com dados fictícios"
+  },
+  "paths": {
+    "/documentos": {
+      "get": {
+        "summary": "Listar validações de documentos",
+        "responses": {
+          "200": {
+            "description": "Lista de validações",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "summary": "Validar e registrar documento",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "tipo": {
+                    "type": "string",
+                    "enum": ["cpf", "cnpj", "rg", "passaporte"]
+                  },
+                  "numero": {
+                    "type": "string"
+                  },
+                  "emissor": {
+                    "type": "string"
+                  },
+                  "dataEmissao": {
+                    "type": "string",
+                    "format": "date"
+                  }
+                },
+                "required": ["tipo", "numero"]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Documento validado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": { "type": "string" },
+                    "tipo": { "type": "string" },
+                    "numero": { "type": "string" },
+                    "valido": { "type": "boolean" },
+                    "motivoErros": {
+                      "type": "array",
+                      "items": { "type": "string" }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Documento": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string" },
+          "tipo": {
+            "type": "string",
+            "enum": ["cpf", "cnpj", "rg", "passaporte"]
+          },
+          "numero": { "type": "string" },
+          "emissor": { "type": "string" },
+          "dataEmissao": { "type": "string", "format": "date" },
+          "valido": { "type": "boolean" },
+          "motivoErros": {
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        },
+        "required": ["id", "tipo", "numero", "valido"]
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "http://localhost:3000",
+      "description": "Servidor de desenvolvimento"
+    }
+  ]
+}
