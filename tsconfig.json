@@ -8,20 +8,24 @@
     "skipLibCheck": true,
     "forceConsistentCasingInFileNames": true,
     "outDir": "./dist/",
-    "rootDir": "./",
+    "rootDir": ".",
     "resolveJsonModule": true,
     "declaration": true,
     "declarationMap": true,
     "sourceMap": true
   },
   "include": [
-    "domain/**",
-    "application/**",
-    "infrastructure/**"
+    "domain/*.ts",
+    "application/*.ts",
+    "infrastructure/*.ts"
   ],
   "exclude": [
     "node_modules",
     "dist",
-    ".git"
+    ".git",
+    "domain/*.test.ts",
+    "application/*.test.ts",
+    "infrastructure/*.test.ts",
+    "domain/document.test.ts"
   ]
 }
