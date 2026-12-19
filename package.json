@@ -1,11 +1,27 @@
 {
+  "name": "onboarding-antifraude-demo",
+  "version": "1.0.0",
+  "description": "Demo educacional de onboarding antifraude com dados fictícios",
+  "main": "dist/index.js",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "coverage": "vitest run --coverage",
+    "lint": "eslint . --ext .ts",
+    "build": "tsc -p tsconfig.json"
+  },
+  "keywords": [
+    "antifraude",
+    "onboarding",
+    "demo",
+    "hexagonal"
+  ],
+  "author": "Erikson William Garcia de Souza",
+  "license": "MIT",
   "devDependencies": {
     "@types/node": "^26.6.12",
     "@vitest/coverage-v8": "^5.1.2",
     "typescript": "^5.6.3",
     "vitest": "^5.1.2"
-  },
-  "scripts": {
-    "typecheck": "tsc --noEmit"
   }
 }
