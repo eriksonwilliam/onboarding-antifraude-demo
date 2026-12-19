@@ -177,9 +177,6 @@ export async function verificarPrioridadeEFilaVolume(
       numeroDocumento: '123.456.789-00',
       prioridade,
       sinalRisco: 'DIVERGENCIA_CADASTRAL',
-      status: 'FILA',
-      criadoEm: new Date().toISOString(),
-      atualizadoEm: new Date().toISOString(),
     })
     idsPorPrioridade[prioridade].push(id)
   }

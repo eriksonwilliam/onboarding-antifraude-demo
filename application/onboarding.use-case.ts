@@ -40,7 +40,7 @@ export class OnboardingUseCase {
     const documento = validarDocumento(entrada.documento)
     const resultado: ResultadoOnboarding = classificarResultado(documento.valido, entrada.sinalRisco)
 
-    let reviewId: string | undefined
+let reviewId: string | undefined
     if (resultado === 'REVISAO_MANUAL') {
       reviewId = await this.reviewQueue.enfileirar({
         documentoId: documento.id,
@@ -48,9 +48,6 @@ export class OnboardingUseCase {
         numeroDocumento: entrada.documento.numero,
         prioridade: 'MEDIO',
         sinalRisco: entrada.sinalRisco,
-        status: 'FILA',
-        criadoEm: new Date().toISOString(),
-        atualizadoEm: new Date().toISOString(),
       })
     }
 

@@ -4,7 +4,8 @@
 // Usa injeção de dependência da porta, não conhece a implementação.
 // Suporta idempotência: mesma chave com mesmo payload não duplica efeito.
 //
-import { ReviewQueuePort, ReviewDecision, ReviewPriority, ReviewRecord } from '../review.port'
+import { ReviewQueuePort } from './review.port'
+import { ReviewDecision, ReviewPriority, ReviewRecord } from '../domain/review-queue'
 import { IdempotencyStorePort } from './idempotency.port'
 import { DEFAULT_TTL_MS } from '../domain/idempotency'
 import { FakeReviewQueue } from '../infrastructure/fake-queue'
