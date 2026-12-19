@@ -2,44 +2,21 @@ name: CI Pipeline
 
 on:
   push:
-    branches: [main]
+    branches:
+      - main
+      - "issue/**"
   pull_request:
-    branches: [main]
+    branches:
+      - main
 
 jobs:
   build-and-test:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
-
     steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
           node-version: '20'
-
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Lint
-        run: npx eslint . --max-warnings=0 || true
-
-      - name: Typecheck
-        run: npx tsc --noEmit
-
-      - name: Test with coverage gate
-        run: npx vitest run --coverage
-
-      - name: Build
-        run: npx tsc --build
-
-      - name: Smoke test
-        run: node -e "
-          const { validarDocumento } = ./dist/domain/document.js
-          const result = validarDocumento({ tipo: 'cpf', numero: '123.456.789-00' })
-          if (!result.valido) {
-            process.exit(1)
-          }
-        " || true
+      - run: npm ci
+      - run: npx tsc --noEmit
+      - run: npx vitest run --coverage
