@@ -4,7 +4,8 @@
 // Implementa a porta ReviewQueuePort sem conexão real.
 // FIFO com prioridade por risco — decidível apenas para testes.
 //
-import { ReviewDecision, ReviewPriority, ReviewRecord, ReviewQueuePort } from '../application/review.port'
+import { ReviewQueuePort } from "../application/review.port"
+import { type ReviewDecision, type ReviewPriority, type ReviewRecord } from '../domain/review-queue'
 
 export class FakeReviewQueue implements ReviewQueuePort {
   private fila: ReviewRecord[] = []

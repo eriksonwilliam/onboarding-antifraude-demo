@@ -8,9 +8,9 @@
 import { ReviewDecision, ReviewPriority, ReviewRecord } from '../domain/review-queue'
 
 export interface ReviewQueuePort {
-  async enfileirar(record: Omit<ReviewRecord, 'id' | 'status' | 'criadoEm' | 'atualizadoEm'>): Promise<string>
-  async pickup(): Promise<ReviewRecord | null>
-  async decidir(id: string, decisao: ReviewDecision, justificativa: string, analista: string): Promise<void>
-  async historico(): Promise<ReviewRecord[]>
-  async tamanho(): Promise<number>
+  enfileirar(record: Omit<ReviewRecord, 'id' | 'status' | 'criadoEm' | 'atualizadoEm'>): Promise<string>
+  pickup(): Promise<ReviewRecord | null>
+  decidir(id: string, decisao: ReviewDecision, justificativa: string, analista: string): Promise<void>
+  historico(): Promise<ReviewRecord[]>
+  tamanho(): Promise<number>
 }
